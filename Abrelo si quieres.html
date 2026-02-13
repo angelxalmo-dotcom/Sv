@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -9,7 +9,7 @@
       font-family: 'Arial', sans-serif;
       margin: 0;
       padding: 0;
-      background-color: rgb(194, 197, 197); 
+      background-color: rgb(194, 197, 197);
       overflow-x: hidden;
     }
     .hearts {
@@ -86,161 +86,4 @@
       line-height: 1.6;
       box-shadow: 8px 8px 15px rgba(0,0,0,0.2);
     }
-    .notepad h3 {
-      margin-top: 0;
-    }
-    .password-img {
-      width: 260px; 
-      height: 150px;
-      object-fit: cover;
-      border-radius: 15px;
-      box-shadow: 6px 6px 15px rgba(247, 157, 157, 0.3);
-      margin-bottom: 20px;
-    }
-    .note-img {
-      width: 100%;
-      max-width: 450px;
-      height: auto;
-      border-radius: 15px;
-      margin-bottom: 15px;
-      box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
-    }
-    .back-btn {
-      display: inline-block;
-      margin-top: 15px;
-      background-color: white;
-      border: none;
-      padding: 10px 20px;
-      font-size: 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 4px 4px 8px rgba(133, 252, 248, 0.451);
-      transition: all 0.2s ease;
-    }
-    .back-btn:hover {
-      background-color: #ded8d8;
-      transform: translateY(-2px);
-    }
-  </style>
-</head>
-<body>
-<div class="hearts"></div>
-
-<div id="passwordScreen" class="screen password-screen active">
-<img src="marimo.png" 
-     alt="Imagen decorativa" 
-     class="password-img" 
-     style="width: 300px; height: auto;">
-  <h2>🔒 Ingresa la contraseña</h2>
-  <div class="input-display" id="inputDisplay">••••</div>
-  <div class="keypad">
-    <button class="key" onclick="enterDigit('1')">1</button>
-    <button class="key" onclick="enterDigit('2')">2</button>
-    <button class="key" onclick="enterDigit('3')">3</button>
-    <button class="key" onclick="enterDigit('4')">4</button>
-    <button class="key" onclick="enterDigit('5')">5</button>
-    <button class="key" onclick="enterDigit('6')">6</button>
-    <button class="key" onclick="enterDigit('7')">7</button>
-    <button class="key" onclick="enterDigit('8')">8</button>
-    <button class="key" onclick="enterDigit('9')">9</button>
-    <button class="key" onclick="checkPassword()">✔</button>
-    <button class="key" onclick="enterDigit('0')">0</button>
-    <button class="key" onclick="deleteLast()">⌫</button>
-
-  </div>
-</div>
-
-<div id="notepadScreen" class="screen">
-  <div class="notepad" style="text-align: center;">
-    <img src="Cielo.png" 
-         alt="Imagen decorativa" 
-         class="password-img"
-         style="max-width: 100%; height: auto;">
-
-<h3 style="text-align: left; margin-bottom: 0;">📅 Febrero 14 2026</h3>
-<h4 style="text-align: left; margin-top: 0;">💌 Pequeño Marimo</h4>
-
-<p style="text-align: justify;">
-  Hola!!
-Sé que no te gustan este tipo de cosas y está bien, pero de todas maneras quería darte un detalle.
-</p>
-
-<p style="text-align: justify;">
-  A mí sí me gusta San Valentín, y aunque sé que entre algo manual, físico o virtual siempre vas a elegir lo virtual, para mí habría sido mejor hacer una tarjeta, una caja o algo por el estilo… 
-Porque esas cosas se me dan mejor.
-En fin… Trate de buscar algo "especial" y se supone que así estaba el cielo la primera vez que nos vimos. 
-Nunca imaginé que llegaríamos a esto. Me agradas mucho y, aunque a veces me sienta cansada, me alegra haber compartido algunas de mis “primeras veces” contigo.
-</p>
-
-<p style="text-align: justify;">
-Te aprecio
-</p>
-
-<p style="text-align: justify;">
-  ¡¡Que tengas un bonito San Valentín!!♡
-</p>
-
-    <button class="back-btn" onclick="goBack()">🔙 Inicio</button>
-  </div>
-</div>
-
-<script>
-
-  function crearCorazones() {
-    const heartsContainer = document.querySelector('.hearts');
-    setInterval(() => {
-      const heart = document.createElement('div');
-      heart.classList.add('heart');
-      heart.textContent = '❤';
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
-      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
-      heartsContainer.appendChild(heart);
-      setTimeout(() => { heart.remove(); }, 8000);
-    }, 500);
-  }
-  crearCorazones();
-
-  const correctPassword = '1212';
-  let input = '';
-
-  function enterDigit(digit) {
-    if (input.length < 4) {
-      input += digit;
-      updateDisplay();
-    }
-  }
-
-  function deleteLast() {
-    input = input.slice(0, -1);
-    updateDisplay();
-  }
-
-  function updateDisplay() {
-    document.getElementById('inputDisplay').textContent = input.padEnd(4, '•');
-  }
-
-  function checkPassword() {
-    if (input.length === 4) {
-      if (input === correctPassword) {
-        document.getElementById('passwordScreen').classList.remove('active');
-        document.getElementById('notepadScreen').classList.add('active');
-      } else {
-        alert('Contraseña incorrecta, intenta de nuevo');
-        input = '';
-        updateDisplay();
-      }
-    } else {
-      alert('Debes ingresar los 4 dígitos.');
-    }
-  }
-
-  function goBack() {
-    document.getElementById('notepadScreen').classList.remove('active');
-    document.getElementById('passwordScreen').classList.add('active');
-    input = '';
-    updateDisplay();
-  }
-</script>
-</body>
-</html>
+    .notepad
